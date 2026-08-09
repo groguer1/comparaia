@@ -1,0 +1,277 @@
+/* Comparaia — hoja de estilos compartida.
+ *
+ * POR QUÉ EXISTE ESTE FICHERO: siete páginas del sitio (dos comparativas y cinco
+ * artículos del blog) se escribieron con una plantilla distinta al resto, que
+ * enlaza este CSS con <link rel="stylesheet" href="/assets/css/style.css">.
+ * El fichero NUNCA SE CREÓ. Como el sitio se sirve con GitHub Pages, esa ruta no
+ * daba 404: devolvía el CSS del tema por defecto de Pages (normalize.css + tema
+ * genérico), que no define ni una sola de las clases que usan esas páginas. Por
+ * eso se veían sin formato, aunque el HTML fuera correcto.
+ *
+ * Las otras 69 páginas llevan su <style> en línea. Esas NO se tocan.
+ *
+ * Los colores y las tipografías son los mismos que usan las páginas en línea
+ * (ver comparativas/claude-vs-deepseek), para que las siete encajen con el resto
+ * del sitio y no parezcan otra web.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0a0a0f;
+  --bg2: #111118;
+  --surface: #1e1e2e;
+  --border: rgba(255, 255, 255, 0.07);
+  --accent: #00e5a0;
+  --accent2: #7c6fff;
+  --warn: #d97706;
+  --text: #e8e8f0;
+  --muted: #7a7a9a;
+  --radius: 14px;
+}
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; height: auto; }
+a { color: var(--accent); }
+
+.container { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+
+/* ---------------------------------------------------------------- cabecera */
+.navbar {
+  position: sticky; top: 0; z-index: 1000;
+  background: rgba(10, 10, 15, 0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 20px; height: 60px;
+  max-width: 1100px; margin: 0 auto; padding: 0 24px;
+}
+.logo {
+  font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.3rem;
+  color: var(--text); text-decoration: none; letter-spacing: -0.03em;
+}
+.logo span { color: var(--accent); }
+.nav-links { display: flex; gap: 28px; list-style: none; flex-wrap: wrap; }
+.nav-links a { color: var(--muted); text-decoration: none; font-size: 0.88rem; transition: color .2s; }
+.nav-links a:hover { color: var(--text); }
+
+/* La miga de pan viene marcada como <ol> por accesibilidad y por el Schema.
+ * Hay que quitarle la numeración a mano y ponerla en línea: si no, se lee
+ * "1. Inicio / 2. Comparativas / 3. ..." en tres renglones. */
+.breadcrumb {
+  max-width: 800px; margin: 0 auto; padding: 28px 24px 0;
+  font-size: 0.8rem; color: var(--muted);
+}
+.breadcrumb ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; }
+.breadcrumb li { margin: 0; display: flex; align-items: center; }
+.breadcrumb li + li::before { content: '/'; margin: 0 8px; opacity: 0.5; }
+.breadcrumb a { color: var(--muted); text-decoration: none; }
+.breadcrumb a:hover { color: var(--accent); }
+
+/* ----------------------------------------------------------------- cuerpo */
+.article-content { max-width: 800px; margin: 0 auto; padding: 32px 24px 64px; }
+
+.article-header { margin-bottom: 36px; }
+.article-meta { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; font-size: 0.82rem; color: var(--muted); margin-bottom: 18px; }
+.category-tag {
+  display: inline-block; font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: rgba(0, 229, 160, 0.08); border: 1px solid rgba(0, 229, 160, 0.2);
+  padding: 4px 12px; border-radius: 100px;
+}
+.reading-time::before { content: '· '; color: var(--muted); }
+
+h1 {
+  font-family: 'Syne', sans-serif; font-size: clamp(1.8rem, 4vw, 2.7rem);
+  font-weight: 800; letter-spacing: -0.04em; line-height: 1.15; margin-bottom: 20px;
+}
+h2 {
+  font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 700;
+  letter-spacing: -0.03em; margin: 12px 0 16px;
+}
+h3 { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; margin: 24px 0 10px; }
+h4 { font-size: 0.95rem; font-weight: 700; margin: 18px 0 8px; }
+
+p { margin-bottom: 1.1rem; }
+ul, ol { margin: 0 0 1.1rem 1.3rem; }
+li { margin-bottom: 0.45rem; }
+strong { color: var(--text); font-weight: 700; }
+
+.article-intro {
+  font-size: 1.05rem; color: var(--muted); font-weight: 300; line-height: 1.75;
+  border-left: 3px solid var(--accent); padding-left: 20px; margin-bottom: 36px;
+}
+
+.quick-answer {
+  background: var(--surface); border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius); padding: 22px 24px; margin-bottom: 36px;
+}
+.quick-answer h2 {
+  font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--accent); margin: 0 0 12px;
+}
+.quick-answer p:last-child { margin-bottom: 0; }
+
+/* Las secciones temáticas comparten tratamiento: separador arriba y aire. */
+.intro-section, .comparison-table-section, .analysis-section, .verdict-section,
+.migration-section, .faq-section, .pricing-section, .pros-cons-section,
+.alternatives-section, .comparison-section, .combination-section,
+.integration-section, .how-to-section, .learning-section, .earnings-section,
+.timeline-section, .tool-section, .related-articles {
+  margin: 48px 0; padding-top: 40px; border-top: 1px solid var(--border);
+}
+.intro-section:first-child { border-top: none; padding-top: 0; margin-top: 0; }
+
+/* ----------------------------------------------------------------- tablas */
+.table-wrapper { overflow-x: auto; margin: 20px 0; -webkit-overflow-scrolling: touch; }
+.comparison-table {
+  width: 100%; min-width: 520px; border-collapse: collapse;
+  background: var(--surface); border-radius: var(--radius); overflow: hidden;
+  font-size: 0.88rem;
+}
+.comparison-table th, .comparison-table td {
+  padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.comparison-table thead th {
+  font-family: 'Syne', sans-serif; font-size: 0.78rem; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent);
+  background: rgba(0, 0, 0, 0.25);
+}
+.comparison-table tbody tr:last-child td { border-bottom: none; }
+.comparison-table tbody tr:hover { background: rgba(255, 255, 255, 0.02); }
+.table-note, .pricing-note { font-size: 0.82rem; color: var(--muted); margin-top: 10px; }
+
+/* --------------------------------------------------------------- veredicto */
+.verdict-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.verdict-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px;
+}
+.verdict-card h3 { margin-top: 0; }
+.verdict-highlight { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(0, 229, 160, 0.15); }
+.verdict-winner { font-family: 'Syne', sans-serif; font-weight: 800; color: var(--accent); margin-bottom: 8px; }
+.verdict-tool { font-weight: 700; }
+.verdict-card p:last-child { margin-bottom: 0; }
+
+/* -------------------------------------------------- fichas de herramienta */
+.tool-header { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.tool-info { flex: 1 1 220px; }
+.tool-tagline { color: var(--muted); font-size: 0.9rem; }
+.tool-rating { display: flex; align-items: baseline; gap: 8px; }
+.rating-score { font-family: 'Syne', sans-serif; font-size: 1.6rem; font-weight: 800; color: var(--accent); }
+.rating-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+.pros-cons { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 20px 0; }
+.pros, .cons {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 18px 20px;
+}
+.pros { border-left: 3px solid var(--accent); }
+.cons { border-left: 3px solid var(--warn); }
+.pros h4, .cons h4 { margin-top: 0; }
+.pros ul, .cons ul { list-style: none; margin-left: 0; }
+.pros li::before { content: '+ '; color: var(--accent); font-weight: 700; }
+.cons li::before { content: '– '; color: var(--warn); font-weight: 700; }
+
+.pricing-box {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px; margin: 20px 0;
+}
+.alternative-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px; margin-bottom: 14px;
+}
+
+/* ------------------------------------------------------------- cronología */
+.timeline { border-left: 2px solid var(--border); margin-left: 8px; padding-left: 22px; }
+.timeline-item { position: relative; margin-bottom: 22px; }
+.timeline-item::before {
+  content: ''; position: absolute; left: -29px; top: 9px;
+  width: 9px; height: 9px; border-radius: 50%; background: var(--accent);
+}
+.timeline-period {
+  font-family: 'Syne', sans-serif; font-weight: 800; color: var(--accent);
+  font-size: 0.85rem; letter-spacing: 0.04em;
+}
+
+/* -------------------------------------------------------------------- FAQ */
+.faq-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 18px 20px; margin-bottom: 12px;
+}
+.faq-item h3 { margin-top: 0; }
+.faq-item p:last-child { margin-bottom: 0; }
+
+/* -------------------------------------------------------------- llamadas */
+.cta-box {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 24px; margin: 32px 0;
+}
+.cta-featured { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(0, 229, 160, 0.15); }
+.cta-box h2, .cta-box h3 { margin-top: 0; }
+.cta-sub { color: var(--muted); font-size: 0.92rem; }
+.cta-buttons, .cta-single { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.cta-final { margin: 48px 0; padding-top: 40px; border-top: 1px solid var(--border); }
+.cta-final h2 { margin-bottom: 8px; }
+.cta-buttons-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 18px; }
+.cta-item {
+  background: rgba(0, 0, 0, 0.25); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 18px; text-align: center;
+}
+.cta-item h3 { margin-top: 0; }
+.cta-disclaimer { font-size: 0.78rem; color: var(--muted); margin-top: 12px; }
+
+.btn {
+  display: inline-block; padding: 11px 20px; border-radius: 100px;
+  font-size: 0.9rem; font-weight: 700; text-decoration: none;
+  border: 1px solid transparent; cursor: pointer; transition: opacity .2s, background .2s;
+  text-align: center;
+}
+.btn:hover { opacity: 0.88; }
+.btn-primary { background: var(--accent); color: #06110c; }
+.btn-secondary { background: transparent; color: var(--text); border-color: var(--border); }
+.btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+.btn-large { padding: 14px 26px; font-size: 0.98rem; width: 100%; }
+
+.affiliate-disclaimer {
+  display: block; font-size: 0.8rem; color: var(--muted);
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px 18px; margin-top: 40px;
+}
+.affiliate-disclaimer a { color: var(--accent); }
+
+.related-articles ul { list-style: none; margin-left: 0; }
+.related-articles li { margin-bottom: 8px; }
+.related-articles a { text-decoration: none; }
+.related-articles a:hover { text-decoration: underline; }
+
+/* ------------------------------------------------------------------- pie */
+footer { border-top: 1px solid var(--border); background: var(--bg2); margin-top: 56px; }
+.footer-content { max-width: 1100px; margin: 0 auto; padding: 32px 24px; }
+.footer-links { display: flex; gap: 20px; flex-wrap: wrap; list-style: none; margin: 0 0 14px; }
+.footer-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; }
+.footer-links a:hover { color: var(--accent); }
+.footer-copy { font-size: 0.82rem; color: var(--muted); }
+
+/* ------------------------------------------------------------------ móvil */
+@media (max-width: 700px) {
+  .navbar { height: auto; padding: 12px 20px; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .nav-links { gap: 16px; }
+  .article-content { padding: 24px 20px 48px; }
+  .breadcrumb { padding: 20px 20px 0; }
+  .cta-buttons .btn, .cta-single .btn { width: 100%; }
+}
