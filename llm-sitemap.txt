@@ -85,7 +85,5 @@ https://comparaia.es/guias/como-escribir-prompts/ | Guía para escribir prompts 
 
 ## PÁGINAS LEGALES Y DE CONTACTO
 
-https://comparaia.es/aviso-legal/ | Aviso legal de Comparaia.es
-https://comparaia.es/privacidad/ | Política de privacidad de Comparaia.es
 https://comparaia.es/afiliados/ | Política de afiliación de Comparaia.es — cómo funcionan los enlaces de afiliado
 https://comparaia.es/contacto/ | Formulario de contacto de Comparaia.es
